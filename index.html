@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☁️ Cloud Notes</h1>
+            <p class="subtitle">Your notes, synced in real-time</p>
+        </header>
+
+        <!-- Auth Section (Optional) -->
+        <div id="auth-section" class="auth-section">
+            <button id="login-btn" class="auth-btn">Sign In with Google</button>
+            <div id="user-info" class="user-info" style="display: none;">
+                <img id="user-photo" class="user-photo" alt="User">
+                <span id="user-name"></span>
+                <button id="logout-btn" class="logout-btn">Logout</button>
+            </div>
+        </div>
+
+        <!-- Add Note Form -->
+        <div class="add-note-section">
+            <div class="form-card">
+                <input type="text" id="note-title" placeholder="Note Title" maxlength="50">
+                <textarea id="note-content" placeholder="Write your note here..." rows="4"></textarea>
+                <div class="form-actions">
+                    <button id="add-note-btn" class="btn btn-primary">
+                        <span class="btn-icon">+</span> Add Note
+                    </button>
+                    <button id="cancel-edit-btn" class="btn btn-secondary" style="display: none;">
+                        Cancel Edit
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes Grid -->
+        <div class="notes-section">
+            <div class="notes-header">
+                <h2>My Notes</h2>
+                <span id="notes-count" class="notes-count">0 notes</span>
+            </div>
+            <div id="notes-container" class="notes-grid">
+                <!-- Notes will be dynamically loaded here -->
+            </div>
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h3>No notes yet</h3>
+                <p>Create your first note to get started!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="firebaseConfig.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
